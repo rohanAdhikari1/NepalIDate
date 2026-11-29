@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace RohanAdhikari\NepaliDate\Constants;
 
+use RohanAdhikari\NepaliDate\Exceptions\NepaliDateOutOfBoundsException;
+
 final class Calendar
 {
     public const BASE_YEAR_BS = 1900;
@@ -332,8 +334,11 @@ final class Calendar
         if (! self::$bsMonthStarts) {
             self::buildTables();
         }
+        if (! isset(self::$bsMonthStarts[$year])) {
+            throw new NepaliDateOutOfBoundsException("Invalid BS year: $year. Valid range is " . self::START_YEAR_BS . ' to ' . self::END_YEAR_BS . '.');
+        }
 
-        return self::$bsMonthStarts[$year][$month - 1] + $day - 1;
+        return self::$bsMonthStarts[$year][max(0, min($month - 1, 12))] + $day - 1;
     }
 
     /**

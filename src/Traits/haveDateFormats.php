@@ -10,72 +10,70 @@ trait haveDateFormats
 {
     public function format(string $format): string
     {
-        $usedTokens = array_flip(str_split($format));
-        $handlers = $this->formatTokenHandlers();
         $replacements = [];
+        $adDate = null;
 
-        foreach ($usedTokens as $token => $_) {
-            if (isset($handlers[$token])) {
-                $replacements[$token] = $handlers[$token]();
+        // count_chars mode 3: each distinct byte of the format once, so a token is computed once.
+        foreach (str_split(count_chars($format, 3)) as $token) {
+            $value = $this->formatToken($token, $adDate);
+            if ($value !== null) {
+                $replacements[$token] = $value;
             }
         }
 
-        return strtr($format, $replacements);
+        return $replacements === [] ? $format : strtr($format, $replacements);
     }
 
     /**
-     * @return array<string, callable(): string>
+     * Value for one format token, or null when the character is not a token.
+     *
+     * @param  DateTimeInterface|null  $adDate  AD equivalent, converted at most once per format() call
      */
-    private function formatTokenHandlers(): array
+    private function formatToken(string $token, ?DateTimeInterface &$adDate): ?string
     {
-        $adDate = null;
-        $resolveAd = function () use (&$adDate): DateTimeInterface {
-            return $adDate ??= $this->toAd();
-        };
-
-        return [
+        return match ($token) {
             // Year
-            'Y' => fn () => $this->getLocaleYear(),
-            'y' => fn () => $this->getLocaleShortYear(),
+            'Y' => $this->getLocaleYear(),
+            'y' => $this->getLocaleShortYear(),
 
             // Month
-            'm' => fn () => $this->getLocaleTwoDigitMonth(),
-            'n' => fn () => $this->getLocaleMonth(),
-            'M' => fn () => $this->getLocaleShortMonthName(),
-            'F' => fn () => $this->getLocaleMonthName(),
+            'm' => $this->getLocaleTwoDigitMonth(),
+            'n' => $this->getLocaleMonth(),
+            'M' => $this->getLocaleShortMonthName(),
+            'F' => $this->getLocaleMonthName(),
 
             // Day
-            'd' => fn () => $this->getLocaleTwoDigitDay(),
-            'j' => fn () => $this->getLocaleDay(),
+            'd' => $this->getLocaleTwoDigitDay(),
+            'j' => $this->getLocaleDay(),
 
             // Week Day
-            'D' => fn () => $this->getLocaleShortWeekDayName(),
-            'l' => fn () => $this->getLocaleWeekDayName(),
+            'D' => $this->getLocaleShortWeekDayName(),
+            'l' => $this->getLocaleWeekDayName(),
             // S  Needs implementation Ordinal suffix (Available sson)
-            'w' => fn () => $this->getLocaleWeekDay(),
+            'w' => $this->getLocaleWeekDay(),
 
             // Time - 24-hour
-            'H' => fn () => $this->getLocaleTwoDigitHour(),
-            'G' => fn () => $this->getLocaleHour(),
+            'H' => $this->getLocaleTwoDigitHour(),
+            'G' => $this->getLocaleHour(),
 
             // Time - 12-hour
-            'h' => fn () => $this->getLocaleTwoDigitShortHour(),
-            'g' => fn () => $this->getLocaleShortHour(),
-            'a' => fn () => strtolower($this->getLocaleMaridian()),
-            'A' => fn () => $this->getLocaleMaridian(),
+            'h' => $this->getLocaleTwoDigitShortHour(),
+            'g' => $this->getLocaleShortHour(),
+            'a' => strtolower($this->getLocaleMaridian()),
+            'A' => $this->getLocaleMaridian(),
 
             // Minutes and seconds
-            'i' => fn () => $this->getLocaleTwoDigitMinute(),
-            's' => fn () => $this->getLocaleTwoDigitSecond(),
+            'i' => $this->getLocaleTwoDigitMinute(),
+            's' => $this->getLocaleTwoDigitSecond(),
 
             // Timezone
-            'e' => fn () => $this->timezone->getName(),
-            'O' => fn () => $resolveAd()->format('O'), // +0530
-            'P' => fn () => $resolveAd()->format('P'),  // +05:30
-            'Z' => fn () => $resolveAd()->format('Z'),
+            'e' => $this->timezone->getName(),
+            'O' => ($adDate ??= $this->toAd())->format('O'), // +0530
+            'P' => ($adDate ??= $this->toAd())->format('P'), // +05:30
+            'Z' => ($adDate ??= $this->toAd())->format('Z'),
 
             // Formats
-            'c' => fn () => sprintf(
+            'c' => sprintf(
                 '%s-%s-%sT%s:%s:%s%s',
                 $this->getLocaleYear(),
                 $this->getLocaleTwoDigitMonth(),
@@ -83,9 +81,9 @@ trait haveDateFormats
                 $this->getLocaleTwoDigitHour(),
                 $this->getLocaleTwoDigitMinute(),
                 $this->getLocaleTwoDigitSecond(),
-                $resolveAd()->format('P')
+                ($adDate ??= $this->toAd())->format('P')
             ),
-            'r' => fn () => sprintf(
+            'r' => sprintf(
                 '%s, %s %s %s %s:%s:%s %s',
                 $this->getLocaleShortWeekDayName(),
                 $this->getLocaleTwoDigitDay(),
@@ -94,10 +92,12 @@ trait haveDateFormats
                 $this->getLocaleTwoDigitHour(),
                 $this->getLocaleTwoDigitMinute(),
                 $this->getLocaleTwoDigitSecond(),
-                $resolveAd()->format('O')
+                ($adDate ??= $this->toAd())->format('O')
             ),
             // ad timestamp
-            'U' => fn () => (string) $resolveAd()->getTimestamp(),
-        ];
+            'U' => (string) ($adDate ??= $this->toAd())->getTimestamp(),
+
+            default => null,
+        };
     }
 }

@@ -101,10 +101,10 @@ trait haveDateParse
         );
 
         // Convert arrays to regex patterns
-        $monthsFullPattern = '(?:'.implode('|', array_map('preg_quote', $monthsFull)).')';
-        $monthsShortPattern = '(?:'.implode('|', array_map('preg_quote', $monthsShort)).')';
-        $daysFullPattern = '(?:'.implode('|', array_map('preg_quote', $daysFull)).')';
-        $daysShortPattern = '(?:'.implode('|', array_map('preg_quote', $daysShort)).')';
+        $monthsFullPattern = '(?:' . implode('|', array_map('preg_quote', $monthsFull)) . ')';
+        $monthsShortPattern = '(?:' . implode('|', array_map('preg_quote', $monthsShort)) . ')';
+        $daysFullPattern = '(?:' . implode('|', array_map('preg_quote', $daysFull)) . ')';
+        $daysShortPattern = '(?:' . implode('|', array_map('preg_quote', $daysShort)) . ')';
         $replacements = [
             // Year
             'Y' => '(?P<year>\d{4})',
@@ -150,9 +150,12 @@ trait haveDateParse
             'r' => "(?P<weekday_short>$daysShortPattern), (?P<day>\d{2}) (?P<month_short>$monthsShortPattern) (?P<year>\d{4}) (?P<hour24>\d{2}):(?P<minute>\d{2}):(?P<second>\d{2}) (?P<timezone_offset>[+-]\d{4})",
             'U' => '(?P<timestamp>\d+)',
         ];
-        $regex = strtr($format, $replacements);
+        $regex = '';
+        foreach (preg_split('//u', $format, -1, PREG_SPLIT_NO_EMPTY) ?: [] as $char) {
+            $regex .= $replacements[$char] ?? preg_quote($char, '/');
+        }
 
-        return '/^'.$regex.'$/iu';
+        return '/^' . $regex . '$/iu';
     }
 
     protected static function parseFromRegex(string $regex, string $date): ?static
@@ -163,7 +166,7 @@ trait haveDateParse
         }
         $dateMap = array_filter(
             $matches,
-            fn ($key) => ! is_int($key),
+            fn($key) => ! is_int($key),
             ARRAY_FILTER_USE_KEY
         );
         if (empty($dateMap)) {
@@ -178,7 +181,7 @@ trait haveDateParse
 
         // --- YEAR ---
         if (isset($dateMap['year_short'])) {
-            $year = (int) substr((string) static::now()->year, 0, 2).$dateMap['year_short'];
+            $year = (int) substr((string) static::now()->year, 0, 2) . $dateMap['year_short'];
         }
         if (isset($dateMap['year'])) {
             $year = (int) $dateMap['year'];
@@ -277,10 +280,11 @@ trait haveDateParse
             if ($hours === 0 && $minutes === 0) {
                 return new DateTimeZone('UTC');
             }
-            $offsetSeconds = $sign * ($hours * 3600 + $minutes * 60);
-            $tzName = timezone_name_from_abbr('', $offsetSeconds, 0);
-
-            return static::resolveTimeZone($tzName);
+            try {
+                return new DateTimeZone(sprintf('%s%02d:%02d', $sign < 0 ? '-' : '+', $hours, $minutes));
+            } catch (Exception $e) {
+                return static::resolveTimeZone(null);
+            }
         };
 
         if (isset($matches['timezone_offset'])) {
