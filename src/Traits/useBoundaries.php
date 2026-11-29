@@ -92,7 +92,7 @@ trait useBoundaries
 
     public function endOfMillennium(): static
     {
-        $year = $this->year - 1 - ($this->year - 1) % 100 + 100;
+        $year = $this->year - 1 - ($this->year - 1) % 1000 + 1000;
 
         return $this->setYear($year)->endOfYear();
     }

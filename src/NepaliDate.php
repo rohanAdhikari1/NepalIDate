@@ -15,6 +15,7 @@ use RohanAdhikari\NepaliDate\Traits\haveDateFormats;
 use RohanAdhikari\NepaliDate\Traits\haveDateGetters;
 use RohanAdhikari\NepaliDate\Traits\haveDateParse;
 use RohanAdhikari\NepaliDate\Traits\haveDateSetters;
+use RohanAdhikari\NepaliDate\Traits\haveFiscalYear;
 use RohanAdhikari\NepaliDate\Traits\haveImmutable;
 use RohanAdhikari\NepaliDate\Traits\haveMonthOverflow;
 use RohanAdhikari\NepaliDate\Traits\useArrayable;
@@ -44,6 +45,7 @@ class NepaliDate implements Arrayable, NepaliDateInterface
     use haveDateFormats;
     use haveDateGetters, haveDateSetters, haveImmutable;
     use haveDateParse;
+    use haveFiscalYear;
     use haveMonthOverflow;
     use useArrayable;
     use useBoundaries;

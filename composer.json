@@ -1,8 +1,14 @@
 {
     "name": "rohanadhikari/nepali-date",
-    "description": "A PHP package for handling Nepali Date and Time (Bikram Sambat - BS), with AD/BS conversion, formatting, and Laravel support.",
+    "description": "A PHP package for handling Nepali Date and Time (Bikram Sambat - BS), with AD/BS conversion, fiscal years and quarters, formatting, and Laravel support.",
     "type": "library",
     "license": "MIT",
+    "homepage": "https://github.com/rohanAdhikari1/NepaliDate",
+    "support": {
+        "issues": "https://github.com/rohanAdhikari1/NepaliDate/issues",
+        "source": "https://github.com/rohanAdhikari1/NepaliDate",
+        "docs": "https://github.com/rohanAdhikari1/NepaliDate/tree/main/docs"
+    },
     "keywords": [
         "nepali date",
         "bikram sambat",
@@ -10,6 +16,10 @@
         "nepali calendar",
         "ad to bs",
         "bs to ad",
+        "nepali date converter",
+        "nepali fiscal year",
+        "fiscal year",
+        "fiscal quarter",
         "nepal",
         "date",
         "datetime",

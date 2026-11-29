@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace RohanAdhikari\NepaliDate\Laravel;
 
 use Carbon\Carbon;
+use Illuminate\Database\Query\Builder;
 use RohanAdhikari\NepaliDate\Laravel\Blade\BladeDirectives;
+use RohanAdhikari\NepaliDate\Laravel\Database\FiscalQueries;
 use RohanAdhikari\NepaliDate\NepaliDate;
 
 class ServiceProvider extends \Illuminate\Support\ServiceProvider
@@ -31,5 +33,8 @@ class ServiceProvider extends \Illuminate\Support\ServiceProvider
             });
         }
         BladeDirectives::register();
+        if (class_exists(Builder::class)) {
+            FiscalQueries::register();
+        }
     }
 }

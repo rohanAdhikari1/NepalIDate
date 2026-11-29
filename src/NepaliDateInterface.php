@@ -22,6 +22,12 @@ use DateTimeZone;
  * @property-read int $century
  * @property-read int $decade
  * @property-read int $quarter
+ * @property-read int $fiscalYear
+ * @property-read int $fiscalMonth
+ * @property-read int $fiscalQuarter
+ * @property-read int $fiscalChaumasik
+ * @property-read string $localeFiscalYear
+ * @property-read string $localeFiscalQuarter
  * @property-read string $twoDigitDay
  * @property-read int $shortHour
  * @property-read string $twoDigitShortHour
@@ -69,6 +75,8 @@ use DateTimeZone;
  * @method $this setTZone(DateTimeZone $timezone)
  * @method $this addYear()
  * @method $this addYears(int $value)
+ * @method $this addQuarter()
+ * @method $this addQuarters(int $value)
  * @method $this addMonth()
  * @method $this addMonths(int $value)
  * @method $this addDay()
@@ -81,6 +89,8 @@ use DateTimeZone;
  * @method $this addSeconds(int $value)
  * @method $this subYear()
  * @method $this subYears(int $value)
+ * @method $this subQuarter()
+ * @method $this subQuarters(int $value)
  * @method $this subMonth()
  * @method $this subMonths(int $value)
  * @method $this subDay()

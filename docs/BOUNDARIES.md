@@ -25,7 +25,8 @@ Boundary methods snap a date/time to the start or end of a defined unit. Useful 
 | `startOfCentury()`            | Moves the date to the first year of the century at 00:00:00.                                      |
 | `endOfCentury()`              | Moves the date to the last year of the century at 23:59:59.                                       |
 | `startOfMillennium()`         | Moves the date to the first year of the millennium at 00:00:00.                                   |
-| `endOfMillennium()`           | Moves the date to the last year of the millennium at 23:59:59.                                    |
+| `endOfMillennium()`           | Moves the date to the last year of the millennium at 23:59:59. Throws for BS 2001 and later, where that year is out of range. |
+| `startOfFiscalYear()`, `endOfFiscalYear()` | First or last moment of the [fiscal year](./FISCAL_YEAR.md). Also for `FiscalQuarter` and `FiscalChaumasik`. |
 | `startOfHour()`               | Sets minutes and seconds to 00:00 of the current hour.                                            |
 | `endOfHour()`                 | Sets minutes and seconds to 59:59 of the current hour.                                            |
 | `startOfMinute()`             | Sets seconds to 00 of the current minute.                                                         |

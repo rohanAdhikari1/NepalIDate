@@ -1,0 +1,14 @@
+# NepaliDate
+
+> Dependency-free PHP 8.1+ library for the Nepali calendar (Bikram Sambat / BS): AD/BS conversion, formatting, parsing, arithmetic, and Nepali fiscal years and quarters, with Laravel support. Install with `composer require rohanadhikari/nepali-date`.
+
+Supported dates: BS 1900-2100. Supported fiscal years: 1900/01-2099/00.
+
+## Docs
+
+- [README](https://github.com/rohanAdhikari1/NepaliDate/blob/main/README.md): overview and quick start
+- [Fiscal year](https://github.com/rohanAdhikari1/NepaliDate/blob/main/docs/FISCAL_YEAR.md): fiscal years, quarters, chaumasiks, Laravel queries
+- [Initialization](https://github.com/rohanAdhikari1/NepaliDate/blob/main/docs/INITIALIZATION.md): creating dates and converting from AD
+- [Formatting](https://github.com/rohanAdhikari1/NepaliDate/blob/main/docs/FORMATTING.md): tokens and locales
+- [Parsing](https://github.com/rohanAdhikari1/NepaliDate/blob/main/docs/PARSING.md): reading date strings
+- [Laravel](https://github.com/rohanAdhikari1/NepaliDate/blob/main/docs/LARAVEL.md): casts, validation, Blade directives

@@ -112,6 +112,10 @@ trait useUnitArithmetic
                 $this->year += $amount;
                 break;
 
+            case 'quarter':
+                $this->_modifyUnit('month', $amount * 3, $monthOverflow);
+                break;
+
             case 'month':
                 $this->month = $this->normalizeOrThrow($this->month + $amount, 12, 'month', fn($overflow) => $this->_modifyUnit('year', $overflow));
                 $this->adjustDayAfterMonthChange($monthOverflow);
@@ -212,7 +216,7 @@ trait useUnitArithmetic
      */
     public function handleUnitAirthmeticDynamicCall(string $method, array $arguments): ?static
     {
-        if (! preg_match('/^(add|sub)(Year|Month|Day|Hour|Minute|Second)s?(WithOverflow|NoOverflow)?$/', $method, $matches)) {
+        if (! preg_match('/^(add|sub)(Year|Quarter|Month|Day|Hour|Minute|Second)s?(WithOverflow|NoOverflow)?$/', $method, $matches)) {
             return null;
         }
         $operation = $matches[1];

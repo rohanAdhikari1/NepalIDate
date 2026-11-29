@@ -161,6 +161,11 @@ describe('year-jump converter', function () use ($converter) {
             ->and(NepaliDate::fromNotation('2025-11-15')->getWeekDay())->toBe(7); // Saturday
     });
 
+    it('keeps the weekday of an invalid month as it was before v1.1.0', function () {
+        expect((new NepaliDate(2082, 14, 1))->getWeekDay())->toBe(3)
+            ->and((new NepaliDate(2082, 0, 1))->getWeekDay())->toBe(1);
+    });
+
     it('converts 10,000 dates each way quickly', function () use ($converter) {
         $converter::toBs(2025, 1, 1); // build the tables outside the timed loop
         $start = hrtime(true);

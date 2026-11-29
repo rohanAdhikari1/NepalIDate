@@ -109,6 +109,10 @@ public function store(Request $request)
 }
 ```
 
+### Fiscal years
+
+Use `FiscalYearRule` to validate labels such as `2083/84`, and `whereFiscalYear()`, `whereFiscalQuarter()` and `whereFiscalChaumasik()` to filter queries. See [Fiscal Year](./FISCAL_YEAR.md#how-do-i-filter-by-fiscal-year-in-laravel).
+
 ---
 
 ## Blade Directives

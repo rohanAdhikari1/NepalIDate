@@ -187,7 +187,7 @@ trait haveDateGetters
 
     public function getLocaleQuarter(): string
     {
-        return $this->convertNumberToLocale($this->getMillennium());
+        return $this->convertNumberToLocale($this->getQuarter());
     }
 
     public function getLocaleMonth(): string

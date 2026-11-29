@@ -338,7 +338,7 @@ final class Calendar
             throw new NepaliDateOutOfBoundsException("Invalid BS year: $year. Valid range is " . self::START_YEAR_BS . ' to ' . self::END_YEAR_BS . '.');
         }
 
-        return self::$bsMonthStarts[$year][max(0, min($month - 1, 12))] + $day - 1;
+        return self::$bsMonthStarts[$year][$month >= 1 ? min($month - 1, 12) : max(0, 11 + $month)] + $day - 1;
     }
 
     /**

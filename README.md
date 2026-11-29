@@ -17,6 +17,7 @@ Whether you're building a Nepali government portal, a Nepal-based e-commerce app
 - 🗓 Simple, accurate conversion **between AD and BS**, optimized for bulk conversion — see [Performance](./docs/PERFORMANCE.md)
 - 🔁 Both **mutable** (`NepaliDate`) and **immutable** (`NepaliDateImmutable`) variants
 - ➕ Add, subtract, and snap dates by year, month, day, hour, minute, or second
+- 💰 **Nepali fiscal years**, quarters (त्रैमासिक) and chaumasik (चौमासिक) periods — see [Fiscal Year](./docs/FISCAL_YEAR.md)
 - 🌐 Built-in **Nepali (`np`) and English (`en`) locales**, with full customization support
 - 🔢 Format dates with `date()`-style tokens, or use predefined format constants
 - 🔍 Rich comparison API — `isToday()`, `isWeekend()`, `between()`, and more
@@ -96,6 +97,7 @@ The core README covers the essentials; everything else lives in [`docs/`](./docs
 | [Getters](./docs/GETTERS.md)                      | Year, time, day, month, timezone, and locale-based accessors                  |
 | [Setters](./docs/SETTERS.md)                      | Basic, unit-based, and combined setters                                       |
 | [Boundaries](./docs/BOUNDARIES.md)                | `startOf()`/`endOf()` for day, week, month, quarter, year, decade...          |
+| [Fiscal Year](./docs/FISCAL_YEAR.md)              | Nepali fiscal years, quarters, chaumasiks, and Laravel queries                |
 | [Comparison](./docs/COMPARISON.md)                | `eq()`, `between()`, `isToday()`, `isWeekend()`, and other state checks       |
 | [Constants](./docs/CONSTANTS.md)                  | Weekday, month, locale, and format constants                                  |
 | [Locale Customization](./docs/LOCALECUSTOMIZE.md) | Customizing month/weekday names per locale                                    |
@@ -124,6 +126,22 @@ $date->resetLocale();
 
 > [!NOTE]
 > Set a global default for every new instance with `NepaliDate::defaultLocale(NepaliDate::NEPALI)`. See [Locale Customization](./docs/LOCALECUSTOMIZE.md) to change the underlying month/weekday names.
+
+---
+
+## Nepali Fiscal Year
+
+```php
+use RohanAdhikari\NepaliDate\Fiscal\FiscalYear;
+
+$fy = FiscalYear::parse('2083/84');
+
+$fy->start()->format('Y-m-d');             // 2083-04-01
+$fy->quarter(2)->start()->format('Y-m-d'); // 2083-07-01
+(new NepaliDate(2083, 8, 13))->getFiscalQuarter(); // 2
+```
+
+See the [Fiscal Year guide](./docs/FISCAL_YEAR.md).
 
 ---
 
