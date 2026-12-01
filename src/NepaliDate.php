@@ -120,6 +120,25 @@ class NepaliDate implements Arrayable, NepaliDateInterface
         return $this->isValidBsDate($this->year, $this->month, $this->day);
     }
 
+    /**
+     * Same as the constructor, but throws when the date or time is not valid.
+     *
+     * @throws Exceptions\NepaliDateOutOfBoundsException
+     */
+    public static function createSafe(
+        int $year,
+        int $month,
+        int $day,
+        int $hour = 0,
+        int $minute = 0,
+        int $second = 0,
+        string|DateTimeZone|null $timezone = null,
+    ): static {
+        static::validateDateTime($year, $month, $day, $hour, $minute, $second);
+
+        return new static($year, $month, $day, $hour, $minute, $second, $timezone);
+    }
+
     public static function fromInstance(NepaliDateInterface $instance): static
     {
         return new static(

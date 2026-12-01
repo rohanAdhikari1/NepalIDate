@@ -93,6 +93,23 @@ use RohanAdhikari\NepaliDate\NepaliDate;
 $nepaliDate = new NepaliDate(2082, 6, 30, timezone: 'Asia/Kathmandu');
 ```
 
+The constructor does not check that the date exists. For values you don't control, use `createSafe()`. It takes the same arguments and throws `NepaliDateOutOfBoundsException` when the date or time is not valid:
+
+```php
+$nepaliDate = NepaliDate::createSafe(2082, 6, 30);
+
+NepaliDate::createSafe(2082, 14, 1);
+// Invalid month: 14. Valid range is 1 to 12.
+```
+
+To check without creating a date:
+
+```php
+NepaliDate::isValidDateTime(2082, 6, 30, 23, 59, 59); // true
+NepaliDate::isValidDateTime(2082, 6, 30, 25);         // false
+NepaliDate::validateDateTime(2082, 6, 30, 25);        // throws NepaliDateOutOfBoundsException
+```
+
 ---
 
 ## Immutable Variant

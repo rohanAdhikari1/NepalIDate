@@ -63,6 +63,34 @@ trait useValidator
         return self::isvalidBsYear($year) && self::isvalidMonth($month) && self::isvalidBsDay($year, $month, $day);
     }
 
+    /**
+     * Whether the B.S. date and time are both valid.
+     */
+    public static function isValidDateTime(int $year, int $month, int $day, int $hour = 0, int $minute = 0, int $second = 0): bool
+    {
+        return self::isValidBsDate($year, $month, $day)
+            && self::isvalidHour($hour)
+            && self::isvalidMinuteOrSecond($minute)
+            && self::isvalidMinuteOrSecond($second);
+    }
+
+    /**
+     * @throws NepaliDateOutOfBoundsException naming the first part that is not valid
+     */
+    public static function validateDateTime(int $year, int $month, int $day, int $hour = 0, int $minute = 0, int $second = 0): void
+    {
+        self::validateBsDate($year, $month, $day);
+        if (! self::isvalidHour($hour)) {
+            throw new NepaliDateOutOfBoundsException("Invalid hour: $hour. Valid range is 0 to 23.");
+        }
+        if (! self::isvalidMinuteOrSecond($minute)) {
+            throw new NepaliDateOutOfBoundsException("Invalid minute: $minute. Valid range is 0 to 59.");
+        }
+        if (! self::isvalidMinuteOrSecond($second)) {
+            throw new NepaliDateOutOfBoundsException("Invalid second: $second. Valid range is 0 to 59.");
+        }
+    }
+
     public static function validateAdDate(int $year, int $month, int $day): void
     {
         if (! self::isvalidAdYear($year)) {

@@ -26,4 +26,4 @@ try {
 }
 ```
 
-> Prefer checking validity ahead of time when you control the input? Use `isValid()` on an already-constructed instance, or the static `NepaliDate::isValidBsDate($year, $month, $day)` / `NepaliDate::isValidAdDate($year, $month, $day)` helpers instead of catching exceptions for control flow.
+> Prefer checking validity ahead of time when you control the input? Use `isValid()` on an already-constructed instance, or the static `NepaliDate::isValidBsDate($year, $month, $day)` / `NepaliDate::isValidAdDate($year, $month, $day)` helpers (or `NepaliDate::isValidDateTime()` to check the time too) instead of catching exceptions for control flow.
