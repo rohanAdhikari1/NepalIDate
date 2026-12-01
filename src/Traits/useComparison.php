@@ -80,16 +80,17 @@ trait useComparison
 
     public function between(NepaliDateInterface|string $date1, NepaliDateInterface|string $date2, bool $equal = true): bool
     {
-        $date1 = $this->resolve($date1);
-        $date2 = $this->resolve($date2);
-        if ($date1->greaterThan($date2)) {
+        $date1 = $this->resolve($date1)->getTimestamp();
+        $date2 = $this->resolve($date2)->getTimestamp();
+        if ($date1 > $date2) {
             [$date1, $date2] = [$date2, $date1];
         }
+        $own = $this->getTimestamp();
         if ($equal) {
-            return $this->gte($date1) && $this->lte($date2);
+            return $own >= $date1 && $own <= $date2;
         }
 
-        return $this->gt($date1) && $this->lt($date2);
+        return $own > $date1 && $own < $date2;
     }
 
     public function betweenIncluded(NepaliDateInterface|string $date1, NepaliDateInterface|string $date2): bool
