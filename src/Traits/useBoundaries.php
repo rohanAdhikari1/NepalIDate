@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RohanAdhikari\NepaliDate\Traits;
 
+use RohanAdhikari\NepaliDate\Constants\Calendar;
 use RohanAdhikari\NepaliDate\Exceptions\NepaliDateExceptions;
 use RohanAdhikari\NepaliDate\Exceptions\NepaliDateUnknownUnitException;
 use RohanAdhikari\NepaliDate\NepaliUnit;
@@ -11,48 +12,91 @@ use RohanAdhikari\NepaliDate\NepaliWeekDay;
 
 trait useBoundaries
 {
+    /**
+     * Sets a day known to exist in the current month, without the cost of setDay().
+     */
+    private function moveToDay(int $day): static
+    {
+        if ($this->month < 1 || $this->month > 12) {
+            return $this->setUnit('day', $day);
+        }
+        $instance = $this->castInstance();
+        $instance->day = $day;
+
+        return $instance->setDayOfWeek();
+    }
+
+    /**
+     * Goes to the 1st of a month. A month outside 1-12 (only possible on a
+     * date built with one) is carried into the year by setUnit().
+     */
+    private function moveToMonth(int $month): static
+    {
+        if ($month < 1 || $month > 12) {
+            return $this->setUnit('month', $month);
+        }
+        $instance = $this->castInstance();
+        $instance->month = $month;
+        $instance->day = 1;
+
+        return $instance->setDayOfWeek();
+    }
+
+    /**
+     * Sets a time that is known to be valid, without the cost of setTime().
+     */
+    private function moveToTime(int $hour, int $minute, int $second): static
+    {
+        $instance = $this->castInstance();
+        $instance->hour = $hour;
+        $instance->minute = $minute;
+        $instance->second = $second;
+
+        return $instance;
+    }
+
     public function startOfDay(): static
     {
-        return $this->setTime(0, 0, 0);
+        return $this->moveToTime(0, 0, 0);
     }
 
     public function endOfDay(): static
     {
-        return $this->setTime(23, 59, 59);
+        return $this->moveToTime(23, 59, 59);
     }
 
     public function startOfMonth(): static
     {
-        return $this->setDay(1)->startOfDay();
+        return $this->moveToDay(1)->startOfDay();
     }
 
     public function endOfMonth(): static
     {
-        return $this->setDay($this->daysInMonth)->endOfDay();
+        return $this->moveToDay(Calendar::getDaysInBSMonth($this->year, $this->month))->endOfDay();
     }
 
     public function startOfQuarter(): static
     {
         $month = ($this->quarter - 1) * 3 + 1;
 
-        return $this->setMonth($month)->startOfMonth();
+        return $this->moveToMonth($month)->startOfMonth();
     }
 
     public function endOfQuarter(): static
     {
         $month = $this->quarter * 3;
 
-        return $this->setMonth($month)->endOfMonth();
+        return $this->moveToMonth($month)->endOfMonth();
     }
 
     public function startOfYear(): static
     {
-        return $this->setMonth(1)->startOfMonth();
+        return $this->moveToMonth(1)->startOfMonth();
     }
 
     public function endOfYear(): static
     {
-        return $this->setMonth(12)->endOfMonth();
+        return $this->moveToMonth(12)->endOfMonth();
     }
 
     public function startOfDecade(): static
