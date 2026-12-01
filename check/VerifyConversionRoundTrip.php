@@ -1,6 +1,6 @@
 <?php
 
-require __DIR__ . '/../vendor/autoload.php';
+require __DIR__.'/../vendor/autoload.php';
 
 use RohanAdhikari\NepaliDate\Constants\Calendar;
 use RohanAdhikari\NepaliDate\Traits\DateConverter;
@@ -8,6 +8,7 @@ use RohanAdhikari\NepaliDate\Traits\DateConverter;
 $converter = new class
 {
     use DateConverter;
+
     public static function callBStoAD(int $y, int $m, int $d): array
     {
         return self::BStoAD($y, $m, $d);

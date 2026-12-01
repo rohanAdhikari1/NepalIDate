@@ -91,7 +91,7 @@ trait useUnitArithmetic
 
     protected function shiftMonthOnly(int $delta): void
     {
-        $this->month = $this->normalizeOrThrow($this->month + $delta, 12, 'month', fn($overflow) => $this->_modifyUnit('year', $overflow));
+        $this->month = $this->normalizeOrThrow($this->month + $delta, 12, 'month', fn ($overflow) => $this->_modifyUnit('year', $overflow));
     }
 
     protected function addDaysRaw(int $amount): void
@@ -100,8 +100,8 @@ trait useUnitArithmetic
             $this->day + $amount,
             1,
             'day',
-            fn(): int => Calendar::getDaysInBSMonth($this->year, $this->month),
-            fn(int $direction) => $this->shiftMonthOnly($direction),
+            fn (): int => Calendar::getDaysInBSMonth($this->year, $this->month),
+            fn (int $direction) => $this->shiftMonthOnly($direction),
         );
     }
 
@@ -117,7 +117,7 @@ trait useUnitArithmetic
                 break;
 
             case 'month':
-                $this->month = $this->normalizeOrThrow($this->month + $amount, 12, 'month', fn($overflow) => $this->_modifyUnit('year', $overflow));
+                $this->month = $this->normalizeOrThrow($this->month + $amount, 12, 'month', fn ($overflow) => $this->_modifyUnit('year', $overflow));
                 $this->adjustDayAfterMonthChange($monthOverflow);
                 break;
 
@@ -126,15 +126,15 @@ trait useUnitArithmetic
                 break;
 
             case 'hour':
-                $this->hour = $this->normalizeOrThrow($this->hour + $amount, 23, 'hour', fn($overflow) => $this->_modifyUnit('day', $overflow), 0);
+                $this->hour = $this->normalizeOrThrow($this->hour + $amount, 23, 'hour', fn ($overflow) => $this->_modifyUnit('day', $overflow), 0);
                 break;
 
             case 'minute':
-                $this->minute = $this->normalizeOrThrow($this->minute + $amount, 59, 'minute', fn($overflow) => $this->_modifyUnit('hour', $overflow), 0);
+                $this->minute = $this->normalizeOrThrow($this->minute + $amount, 59, 'minute', fn ($overflow) => $this->_modifyUnit('hour', $overflow), 0);
                 break;
 
             case 'second':
-                $this->second = $this->normalizeOrThrow($this->second + $amount, 59, 'second', fn($overflow) => $this->_modifyUnit('minute', $overflow), 0);
+                $this->second = $this->normalizeOrThrow($this->second + $amount, 59, 'second', fn ($overflow) => $this->_modifyUnit('minute', $overflow), 0);
                 break;
 
             default:

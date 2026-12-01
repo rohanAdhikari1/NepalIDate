@@ -1,5 +1,6 @@
 <?php
-require __DIR__ . '/../vendor/autoload.php';
+
+require __DIR__.'/../vendor/autoload.php';
 
 use RohanAdhikari\NepaliDate\NepaliDate;
 
@@ -51,12 +52,12 @@ for ($year = 1950; $year <= 2024; $year += 3) {
 }
 
 $sampleBsDates = array_map(
-    static fn(DateTime $ad): NepaliDate => NepaliDate::fromAd($ad),
+    static fn (DateTime $ad): NepaliDate => NepaliDate::fromAd($ad),
     $sampleAdDates
 );
 
 echo "NepaliDate conversion benchmark — {$iterations} iterations per case\n";
-echo str_repeat('-', 100) . "\n";
+echo str_repeat('-', 100)."\n";
 
 echo formatRow(
     'AD -> BS  (NepaliDate::fromAd)',
@@ -83,7 +84,7 @@ echo formatRow(
 );
 
 $sampleBsStrings = array_map(
-    static fn(NepaliDate $bs): string => $bs->format(NepaliDate::FORMAT_DATE_YMD),
+    static fn (NepaliDate $bs): string => $bs->format(NepaliDate::FORMAT_DATE_YMD),
     $sampleBsDates
 );
 
@@ -99,7 +100,7 @@ echo formatRow(
     'Parse     (parse ISO 8601 c, 10th)',
     $iterations,
     benchmark(function (int $i) use ($sampleBsStrings) {
-        NepaliDate::parse($sampleBsStrings[$i % count($sampleBsStrings)] . 'T10:20:30+05:45');
+        NepaliDate::parse($sampleBsStrings[$i % count($sampleBsStrings)].'T10:20:30+05:45');
     }, $iterations)
 );
 
@@ -119,7 +120,7 @@ echo formatRow(
     }, $iterations)
 );
 
-echo str_repeat('-', 100) . "\n";
+echo str_repeat('-', 100)."\n";
 echo "Bulk-record simulation ({$iterations} rows: AD in, formatted BS string out)\n";
 
 $bulkResult = benchmark(function (int $i) use ($sampleAdDates) {
