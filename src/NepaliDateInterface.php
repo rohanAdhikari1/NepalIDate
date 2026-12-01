@@ -258,6 +258,8 @@ interface NepaliDateInterface
 
     public function nowWithSameTz(): NepaliDateInterface;
 
+    public function adNowWithSameTz(): DateTimeInterface;
+
     public function format(string $format): string;
 
     // default timezone

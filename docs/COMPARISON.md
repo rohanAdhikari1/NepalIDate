@@ -2,26 +2,26 @@
 
 `NepaliDate` provides a comprehensive set of **comparison and state-checking methods**. Compare dates, check if a date falls within a range, or determine its temporal state (past, future, today, etc.). All methods accept either another `NepaliDateInterface` instance or a date string that can be parsed into a Nepali date.
 
-| Method                                     | Alias / Shortcut                              | Description                                                                      |
-| --------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `equalTo($date)`                              | `eq($date)`                                       | Returns `true` if the current date is equal to the given date.                        |
-| `notEqualTo($date)`                           | `ne($date)`                                       | Returns `true` if the current date is not equal to the given date.                    |
-| `greaterThan($date)`                          | `gt($date)`, `isAfter($date)`                     | Returns `true` if the current date is after the given date.                           |
-| `greaterThanOrEqualTo($date)`                 | `gte($date)`                                      | Returns `true` if the current date is after or equal to the given date.               |
-| `lessThan($date)`                             | `lt($date)`, `isBefore($date)`                    | Returns `true` if the current date is before the given date.                          |
-| `lessThanOrEqualTo($date)`                    | `lte($date)`                                      | Returns `true` if the current date is before or equal to the given date.              |
-| `between($date1, $date2, $equal = true)`      | `isBetween($date1, $date2, $equal = true)`        | Returns `true` if the current date is between two dates (inclusive by default).       |
-| `betweenIncluded($date1, $date2)`             | —                                                  | Returns `true` if the current date is between two dates, inclusive.                    |
-| `betweenExcluded($date1, $date2)`             | —                                                  | Returns `true` if the current date is between two dates, exclusive.                    |
-| `isWeekday()`                                 | —                                                  | Returns `true` if the current date is a weekday (not Saturday).                        |
-| `isWeekend()`                                 | —                                                  | Returns `true` if the current date is a weekend (Saturday).                            |
-| `isYesterday()`                               | —                                                  | Returns `true` if the current date represents yesterday.                               |
-| `isToday()`                                   | —                                                  | Returns `true` if the current date represents today.                                   |
-| `isTomorrow()`                                | —                                                  | Returns `true` if the current date represents tomorrow.                                |
-| `isFuture()`                                  | —                                                  | Returns `true` if the current date is in the future.                                   |
-| `isPast()`                                    | —                                                  | Returns `true` if the current date is in the past.                                     |
-| `isNowOrFuture()`                             | —                                                  | Returns `true` if the current date is now or in the future.                            |
-| `isNowOrPast()`                               | —                                                  | Returns `true` if the current date is now or in the past.                              |
+| Method                                   | Alias / Shortcut                           | Description                                                                     |
+| ---------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------- |
+| `equalTo($date)`                         | `eq($date)`                                | Returns `true` if the current date is equal to the given date.                  |
+| `notEqualTo($date)`                      | `ne($date)`                                | Returns `true` if the current date is not equal to the given date.              |
+| `greaterThan($date)`                     | `gt($date)`, `isAfter($date)`              | Returns `true` if the current date is after the given date.                     |
+| `greaterThanOrEqualTo($date)`            | `gte($date)`                               | Returns `true` if the current date is after or equal to the given date.         |
+| `lessThan($date)`                        | `lt($date)`, `isBefore($date)`             | Returns `true` if the current date is before the given date.                    |
+| `lessThanOrEqualTo($date)`               | `lte($date)`                               | Returns `true` if the current date is before or equal to the given date.        |
+| `between($date1, $date2, $equal = true)` | `isBetween($date1, $date2, $equal = true)` | Returns `true` if the current date is between two dates (inclusive by default). |
+| `betweenIncluded($date1, $date2)`        | —                                          | Returns `true` if the current date is between two dates, inclusive.             |
+| `betweenExcluded($date1, $date2)`        | —                                          | Returns `true` if the current date is between two dates, exclusive.             |
+| `isWeekday()`                            | —                                          | Returns `true` if the current date is a weekday (not Saturday).                 |
+| `isWeekend()`                            | —                                          | Returns `true` if the current date is a weekend (Saturday).                     |
+| `isYesterday()`                          | —                                          | Returns `true` if the current date represents yesterday.                        |
+| `isToday()`                              | —                                          | Returns `true` if the current date represents today.                            |
+| `isTomorrow()`                           | —                                          | Returns `true` if the current date represents tomorrow.                         |
+| `isFuture()`                             | —                                          | Returns `true` if the current date is in the future.                            |
+| `isPast()`                               | —                                          | Returns `true` if the current date is in the past.                              |
+| `isNowOrFuture()`                        | —                                          | Returns `true` if the current date is now or in the future.                     |
+| `isNowOrPast()`                          | —                                          | Returns `true` if the current date is now or in the past.                       |
 
 ## Examples
 
@@ -63,6 +63,20 @@ var_dump($nepaliDate->isWeekday());
 
 var_dump($nepaliDate->subDays(1)->isWeekend());
 // Output: bool(true)
+```
+
+## Current time in the date's timezone
+
+| Method              | Returns                                                                      |
+| ------------------- | ---------------------------------------------------------------------------- |
+| `nowWithSameTz()`   | The current time as a Nepali date, in this date's timezone.                  |
+| `adNowWithSameTz()` | The current time as a PHP `DateTimeInterface` (AD), in this date's timezone. |
+
+```php
+$date = NepaliDate::parse('2082-07-02');
+
+$date->nowWithSameTz();   // NepaliDate
+$date->adNowWithSameTz(); // DateTime
 ```
 
 ## Difference

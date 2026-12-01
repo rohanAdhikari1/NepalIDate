@@ -135,21 +135,21 @@ trait useComparison
 
     public function isFuture(): bool
     {
-        return $this->greaterThan($this->nowWithSameTz());
+        return $this->getTimestamp() > $this->adNowWithSameTz()->getTimestamp();
     }
 
     public function isPast(): bool
     {
-        return $this->lessThan($this->nowWithSameTz());
+        return $this->getTimestamp() < $this->adNowWithSameTz()->getTimestamp();
     }
 
     public function isNowOrFuture(): bool
     {
-        return $this->greaterThanOrEqualTo($this->nowWithSameTz());
+        return $this->getTimestamp() >= $this->adNowWithSameTz()->getTimestamp();
     }
 
     public function isNowOrPast(): bool
     {
-        return $this->lessThanOrEqualTo($this->nowWithSameTz());
+        return $this->getTimestamp() <= $this->adNowWithSameTz()->getTimestamp();
     }
 }

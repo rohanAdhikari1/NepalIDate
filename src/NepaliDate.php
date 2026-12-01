@@ -266,4 +266,9 @@ class NepaliDate implements Arrayable, NepaliDateInterface
     {
         return static::now($this->getTimezone());
     }
+
+    public function adNowWithSameTz(): DateTimeInterface
+    {
+        return new DateTime('now', $this->getTimezone());
+    }
 }
