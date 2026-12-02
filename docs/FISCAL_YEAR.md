@@ -132,6 +132,40 @@ Invoice::query()->whereFiscalYear('created_at', '2083/84', config('app.timezone'
 
 Leave it out for plain `date` columns.
 
+For columns that store **BS** dates as strings, such as those cast with `AsNepaliDate` or `AsNepaliDateTime`, use the `whereBs...` versions:
+
+```php
+Invoice::query()->whereBsFiscalYear('issued_bs')->get();                 // current fiscal year
+Invoice::query()->whereBsFiscalYear('issued_bs', '2083/84')->sum('total');
+Invoice::query()->whereBsFiscalQuarter('issued_bs', 2, '2083/84')->get();
+Invoice::query()->whereBsFiscalChaumasik('issued_bs', 1)->get();
+```
+
+They compare the strings, so no timezone is needed, and a 32nd day is matched like any other. `whereBsFiscalYear('issued_bs', '2083/84')` becomes `issued_bs >= '2083-04-01' and issued_bs < '2084-04-01'`.
+
+> [!WARNING]
+> The stored value must start with a zero-padded `Y-m-d` in English digits, such as `2083-04-01` or `2083-04-01T10:30:00+05:45`. The casts' default formats (`Y-m-d` and `c`) do this. Other formats, such as `j F, Y` or Nepali digits, don't sort in date order and give wrong results.
+
+A table can store both. Filter each column with its own helper:
+
+```php
+Invoice::query()->whereFiscalYear('issued_ad', '2083/84');   // date column
+Invoice::query()->whereBsFiscalYear('issued_bs', '2083/84'); // BS string column
+```
+
+## Show a fiscal year in Blade
+
+```blade
+<p>Fiscal year @nepaliFiscalYear($invoice->issued_at)</p>   {{-- 2083/84 --}}
+<p>Quarter @nepaliFiscalQuarter($invoice->issued_at, 'np')</p> {{-- २ --}}
+
+@nepaliInFiscalYear($invoice->issued_at)
+    <span class="badge">This fiscal year</span>
+@endnepaliInFiscalYear
+```
+
+See [Laravel: fiscal year directives](./LARAVEL.md#fiscal-year-directives) for the full list.
+
 ## Validate a fiscal year in Laravel
 
 ```php

@@ -128,7 +128,7 @@ $request->validate([
 
 ### Fiscal years
 
-Use `FiscalYearRule` to validate labels such as `2083/84`, and `whereFiscalYear()`, `whereFiscalQuarter()` and `whereFiscalChaumasik()` to filter queries. See [Fiscal Year](./FISCAL_YEAR.md#how-do-i-filter-by-fiscal-year-in-laravel).
+Use `FiscalYearRule` to validate labels such as `2083/84`. To filter queries, use `whereFiscalYear()`, `whereFiscalQuarter()` and `whereFiscalChaumasik()` for AD date columns, and `whereBsFiscalYear()`, `whereBsFiscalQuarter()` and `whereBsFiscalChaumasik()` for BS string columns. See [Fiscal Year](./FISCAL_YEAR.md#how-do-i-filter-by-fiscal-year-in-laravel).
 
 ---
 
@@ -180,7 +180,7 @@ Registered with Laravel's `Blade::if()`, so each one comes with matching `@else.
 ```blade
 @nepaliWeekend($event->starts_at)
     <span class="badge">Weekend event</span>
-@elsenepaliWeekend
+@else
     <span class="badge">Weekday event</span>
 @endnepaliWeekend
 
@@ -188,6 +188,44 @@ Registered with Laravel's `Blade::if()`, so each one comes with matching `@else.
     <span class="badge">Published today</span>
 @endnepaliToday
 ```
+
+> [!NOTE]
+> Use a plain `@else` for the other branch. `@elsenepaliWeekend(...)` is Laravel's *else-if*: it checks its own arguments again, and with none it checks today.
+
+### Fiscal year directives
+
+Nepal's fiscal year runs from 1 Shrawan to the end of Ashadh. See [Fiscal Year](./FISCAL_YEAR.md).
+
+| Directive                                          | Prints                                       |
+| --------------------------------------------------- | --------------------------------------------- |
+| `@nepaliFiscalYear($date = null, $locale = null)`      | The fiscal year label, e.g. `2083/84`.          |
+| `@nepaliFiscalQuarter($date = null, $locale = null)`   | The fiscal quarter, `1`–`4` (Shrawan = 1).      |
+| `@nepaliFiscalChaumasik($date = null, $locale = null)` | The four-month period (चौमासिक), `1`–`3`.        |
+
+Without `$locale`, digits follow the date's own locale. The year in the conditionals can be a label (`'2083/84'`), a start year (`2083`) or a `FiscalYear`. Without it, they use the current fiscal year.
+
+| Directive                                                                 | True When...                                  |
+| -------------------------------------------------------------------------- | ---------------------------------------------- |
+| `@nepaliInFiscalYear($date = null, $year = null)` / `@endnepaliInFiscalYear`           | `$date` falls in the fiscal year.               |
+| `@nepaliInFiscalQuarter($date, $quarter, $year = null)` / `@endnepaliInFiscalQuarter`  | `$date` falls in that quarter of the fiscal year. |
+
+```blade
+<p>Fiscal year: @nepaliFiscalYear($invoice->issued_at)</p>        {{-- 2083/84 --}}
+<p>आर्थिक वर्ष: @nepaliFiscalYear($invoice->issued_at, 'np')</p>   {{-- २०८३/८४ --}}
+<p>Quarter @nepaliFiscalQuarter($invoice->issued_at)</p>          {{-- 2 --}}
+
+@nepaliInFiscalYear($invoice->issued_at)
+    <span class="badge">This fiscal year</span>
+@else
+    <span class="badge">Another fiscal year</span>
+@endnepaliInFiscalYear
+
+@nepaliInFiscalQuarter($invoice->issued_at, 1, '2083/84')
+    <span class="badge">Q1 2083/84</span>
+@endnepaliInFiscalQuarter
+```
+
+A date is judged by its own BS date. An invalid quarter, such as `5`, throws `NepaliDateOutOfBoundsException`.
 
 > All directives are registered automatically by the package's service provider — no configuration needed. They live in [`RohanAdhikari\NepaliDate\Laravel\Blade\BladeDirectives`](../src/Laravel/Blade/BladeDirectives.php) if you need to see the underlying implementation.
 
