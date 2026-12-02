@@ -109,6 +109,23 @@ public function store(Request $request)
 }
 ```
 
+### Comparing Nepali dates
+
+Laravel's `before`, `after`, `before_or_equal` and `after_or_equal` rules use `strtotime()`, which reads a BS string as an AD date and rejects BS days that AD months don't have, such as `2082-02-32`. `NepaliDateComparisonRule` compares the BS dates instead:
+
+```php
+use RohanAdhikari\NepaliDate\Laravel\ValidationRule\NepaliDateComparisonRule;
+use RohanAdhikari\NepaliDate\Laravel\ValidationRule\NepaliDateRule;
+use RohanAdhikari\NepaliDate\NepaliDate;
+
+$request->validate([
+    'start_date' => ['required', new NepaliDateRule, NepaliDateComparisonRule::afterOrEqual('2082-04-01')],
+    'end_date' => ['required', new NepaliDateRule, NepaliDateComparisonRule::beforeOrEqual(NepaliDate::now())],
+]);
+```
+
+`before()`, `beforeOrEqual()`, `after()` and `afterOrEqual()` accept a `NepaliDate`, an AD `DateTimeInterface` or a BS string. Values that aren't valid Nepali dates pass this rule and are reported by `NepaliDateRule`. Failures use Laravel's own `validation.before_or_equal` (and similar) messages.
+
 ### Fiscal years
 
 Use `FiscalYearRule` to validate labels such as `2083/84`, and `whereFiscalYear()`, `whereFiscalQuarter()` and `whereFiscalChaumasik()` to filter queries. See [Fiscal Year](./FISCAL_YEAR.md#how-do-i-filter-by-fiscal-year-in-laravel).

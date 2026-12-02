@@ -152,7 +152,7 @@ class NepaliDate implements Arrayable, NepaliDateInterface
         );
     }
 
-    public static function fromAd(DateTime $datetime): static
+    public static function fromAd(DateTimeInterface $datetime): static
     {
         $adyear = (int) $datetime->format('Y');
         $admonth = (int) $datetime->format('m');
@@ -164,6 +164,66 @@ class NepaliDate implements Arrayable, NepaliDateInterface
         [$year, $month, $day] = static::ADtoBS($adyear, $admonth, $adday);
 
         return new static($year, $month, $day, $hour, $minute, $second, $timezone);
+    }
+
+    /**
+     * Builds a NepaliDate from whatever a caller has at hand:
+     * - null: now
+     * - NepaliDateInterface: returned as is when it is already this class
+     * - DateTimeInterface (Carbon, DateTime, DateTimeImmutable): converted from AD
+     * - int: a Unix timestamp
+     * - string: read with $format when given, otherwise parsed
+     *
+     * @throws Exceptions\NepaliDateFormatException when a string cannot be read
+     * @throws Exceptions\NepaliDateOutOfBoundsException when the date is out of range
+     */
+    public static function make(
+        NepaliDateInterface|DateTimeInterface|string|int|null $date = null,
+        ?string $format = null,
+    ): static {
+        if ($date === null) {
+            return static::now();
+        }
+
+        if ($date instanceof static) {
+            return $date;
+        }
+
+        if ($date instanceof NepaliDateInterface) {
+            return static::fromInstance($date);
+        }
+
+        if ($date instanceof DateTimeInterface) {
+            return static::fromAd($date);
+        }
+
+        if (is_int($date)) {
+            return static::fromTimestamp($date);
+        }
+
+        if ($format !== null) {
+            try {
+                return static::createFromFormat($format, $date);
+            } catch (Exceptions\NepaliDateFormatException) {
+                // Fall back to the default formats below.
+            }
+        }
+
+        return static::parse($date);
+    }
+
+    /**
+     * Same as make(), but returns null instead of throwing.
+     */
+    public static function tryMake(
+        NepaliDateInterface|DateTimeInterface|string|int|null $date = null,
+        ?string $format = null,
+    ): ?static {
+        try {
+            return static::make($date, $format);
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     public static function fromNotation(string $notation, string|DateTimeZone|null $timezone = null): static

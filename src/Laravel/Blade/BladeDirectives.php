@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace RohanAdhikari\NepaliDate\Laravel\Blade;
 
-use DateTime;
-use DateTimeImmutable;
-use DateTimeInterface;
 use Illuminate\Support\Facades\Blade;
 use RohanAdhikari\NepaliDate\Laravel\ServiceProvider;
 use RohanAdhikari\NepaliDate\NepaliDate;
@@ -96,18 +93,10 @@ class BladeDirectives
      */
     protected static function resolve(mixed $date): NepaliDateInterface
     {
-        if ($date === null) {
-            return NepaliDate::now();
-        }
-
         if ($date instanceof NepaliDateInterface) {
             return $date;
         }
 
-        if ($date instanceof DateTimeInterface) {
-            return NepaliDate::fromAd($date instanceof DateTimeImmutable ? DateTime::createFromImmutable($date) : $date);
-        }
-
-        return NepaliDate::parse((string) $date);
+        return NepaliDate::make(is_scalar($date) && ! is_int($date) ? (string) $date : $date);
     }
 }

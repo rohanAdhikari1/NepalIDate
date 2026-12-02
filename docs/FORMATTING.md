@@ -73,6 +73,13 @@ echo $date->format(NepaliDate::FORMAT_DATETIME_24);
 // Example output: २०८२-०६-३१ २१:३४
 ```
 
+The ISO 639-1 code `ne` is accepted wherever a locale is, and means the same as `np`:
+
+```php
+$date->setLocale('ne');            // getLocale() returns 'np'
+NepaliDate::defaultLocale('ne');
+```
+
 See the [Getters](./GETTERS.md#locale-based) doc for the full list of locale-aware accessor methods, and [Nepali Numbers](./NEPALINUMBERS.md) for standalone digit/currency conversion.
 
 **Next:** [Parsing →](./PARSING.md)
