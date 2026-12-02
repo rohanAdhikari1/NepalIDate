@@ -282,7 +282,8 @@ final class Calendar
 
     public static function getDaysInBSMonth(int $year, int $month): int
     {
-        return self::NEPALI_DATES[$year][$month - 1];
+        return self::NEPALI_DATES[$year][$month - 1]
+            ?? throw new NepaliDateOutOfBoundsException("No calendar data for BS year $year, month $month.");
     }
 
     /**
@@ -354,6 +355,18 @@ final class Calendar
         $daysBeforeMonth = self::isLeapYear($year) ? self::DAYS_BEFORE_AD_MONTH_LEAP : self::DAYS_BEFORE_AD_MONTH;
 
         return self::gregorianDaysBeforeYear($year) + $daysBeforeMonth[$month - 1] + $day - 1 + self::$adDayNumberOffset;
+    }
+
+    /**
+     * Whether {@see bsDateFromDayNumber()} can handle a day number. A sum too
+     * big for an int arrives as a float, and is never in the table.
+     *
+     * @internal used by the arithmetic; not part of the public API
+     */
+    public static function hasDayNumber(int|float $dayNumber): bool
+    {
+        return $dayNumber >= self::bsDayNumber(self::START_YEAR_BS - 1, 1, 1)
+            && $dayNumber < self::bsDayNumber(self::END_YEAR_BS + 1, 13, 1);
     }
 
     /**

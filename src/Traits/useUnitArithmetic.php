@@ -91,18 +91,54 @@ trait useUnitArithmetic
 
     protected function shiftMonthOnly(int $delta): void
     {
-        $this->month = $this->normalizeOrThrow($this->month + $delta, 12, 'month', fn ($overflow) => $this->_modifyUnit('year', $overflow));
+        $this->month = $this->normalizeOrThrow($this->month + $delta, 12, 'month', fn($overflow) => $this->_modifyUnit('year', $overflow));
     }
 
     protected function addDaysRaw(int $amount): void
     {
-        $this->day = $this->normalizeVariableRange(
-            $this->day + $amount,
-            1,
-            'day',
-            fn (): int => Calendar::getDaysInBSMonth($this->year, $this->month),
-            fn (int $direction) => $this->shiftMonthOnly($direction),
-        );
+        // Past about two months, jumping by day number beats walking month by month.
+        if (($amount > 62 || $amount < -62) && $this->canJumpDays()) {
+            $this->jumpDays($amount);
+
+            return;
+        }
+
+        [$year, $month] = [$this->year, $this->month];
+        try {
+            $this->day = $this->normalizeVariableRange(
+                $this->day + $amount,
+                1,
+                'day',
+                fn(): int => Calendar::getDaysInBSMonth($this->year, $this->month),
+                fn(int $direction) => $this->shiftMonthOnly($direction),
+            );
+        } catch (NepaliDateOutOfBoundsException $e) {
+            [$this->year, $this->month] = [$year, $month];
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Bounds have to be checked month by month, and a date that does not exist
+     * has no day number, so both keep walking.
+     */
+    private function canJumpDays(): bool
+    {
+        return isset(Calendar::NEPALI_DATES[$this->year][$this->month - 1])
+            && $this->day >= 1
+            && $this->day <= Calendar::NEPALI_DATES[$this->year][$this->month - 1]
+            && ! $this->isBoundActive('day')
+            && ! $this->isBoundActive('month');
+    }
+
+    private function jumpDays(int $amount): void
+    {
+        $target = Calendar::bsDayNumber($this->year, $this->month, $this->day) + $amount;
+        if (! Calendar::hasDayNumber($target)) {
+            throw new NepaliDateOutOfBoundsException("Moving by $amount days goes outside the calendar data.");
+        }
+        [$this->year, $this->month, $this->day] = Calendar::bsDateFromDayNumber($target);
     }
 
     protected function _modifyUnit(string $unit, int $amount, ?bool $monthOverflow = null): void
@@ -117,7 +153,7 @@ trait useUnitArithmetic
                 break;
 
             case 'month':
-                $this->month = $this->normalizeOrThrow($this->month + $amount, 12, 'month', fn ($overflow) => $this->_modifyUnit('year', $overflow));
+                $this->month = $this->normalizeOrThrow($this->month + $amount, 12, 'month', fn($overflow) => $this->_modifyUnit('year', $overflow));
                 $this->adjustDayAfterMonthChange($monthOverflow);
                 break;
 
@@ -126,15 +162,15 @@ trait useUnitArithmetic
                 break;
 
             case 'hour':
-                $this->hour = $this->normalizeOrThrow($this->hour + $amount, 23, 'hour', fn ($overflow) => $this->_modifyUnit('day', $overflow), 0);
+                $this->hour = $this->normalizeOrThrow($this->hour + $amount, 23, 'hour', fn($overflow) => $this->_modifyUnit('day', $overflow), 0);
                 break;
 
             case 'minute':
-                $this->minute = $this->normalizeOrThrow($this->minute + $amount, 59, 'minute', fn ($overflow) => $this->_modifyUnit('hour', $overflow), 0);
+                $this->minute = $this->normalizeOrThrow($this->minute + $amount, 59, 'minute', fn($overflow) => $this->_modifyUnit('hour', $overflow), 0);
                 break;
 
             case 'second':
-                $this->second = $this->normalizeOrThrow($this->second + $amount, 59, 'second', fn ($overflow) => $this->_modifyUnit('minute', $overflow), 0);
+                $this->second = $this->normalizeOrThrow($this->second + $amount, 59, 'second', fn($overflow) => $this->_modifyUnit('minute', $overflow), 0);
                 break;
 
             default:
@@ -171,8 +207,20 @@ trait useUnitArithmetic
     {
         $unit = NepaliUnit::toName($unit);
         $instance = $this->castInstance();
-        $instance->_modifyUnit($unit, $amount, $monthOverflow);
-        $instance->setDayOfWeek();
+        $year = $instance->year;
+        $month = $instance->month;
+        $day = $instance->day;
+        try {
+            $instance->_modifyUnit($unit, $amount, $monthOverflow);
+            $instance->setDayOfWeek();
+        } catch (NepaliDateOutOfBoundsException $e) {
+            // The time is only written once the date has moved, so it needs no undoing.
+            $instance->year = $year;
+            $instance->month = $month;
+            $instance->day = $day;
+
+            throw $e;
+        }
 
         return $instance;
     }
@@ -216,8 +264,13 @@ trait useUnitArithmetic
      */
     public function handleUnitAirthmeticDynamicCall(string $method, array $arguments): ?static
     {
-        if (! preg_match('/^(add|sub)(Year|Quarter|Month|Day|Hour|Minute|Second)s?(WithOverflow|NoOverflow)?$/', $method, $matches)) {
-            return null;
+        static $known = [];
+        $matches = $known[$method] ?? null;
+        if ($matches === null) {
+            if (! preg_match('/^(add|sub)(Year|Quarter|Month|Day|Hour|Minute|Second)s?(WithOverflow|NoOverflow)?$/', $method, $matches)) {
+                return null;
+            }
+            $known[$method] = $matches;
         }
         $operation = $matches[1];
         $unit = strtolower($matches[2]);

@@ -33,10 +33,10 @@ describe('boundaries', function () {
                     $last = Calendar::getDaysInBSMonth($year, $month);
                     $date = fn () => new $class($year, $month, 15);
 
-                    expect($date()->startOfMonth()->dayOfWeek)->toBe((new $class($year, $month, 1))->dayOfWeek)
+                    expect($date()->startOfMonth()->getWeekDay())->toBe((new $class($year, $month, 1))->getWeekDay())
                         ->and($date()->endOfMonth()->day)->toBe($last)
-                        ->and($date()->endOfMonth()->dayOfWeek)->toBe((new $class($year, $month, $last))->dayOfWeek)
-                        ->and($date()->startOfYear()->dayOfWeek)->toBe((new $class($year, 1, 1))->dayOfWeek);
+                        ->and($date()->endOfMonth()->getWeekDay())->toBe((new $class($year, $month, $last))->getWeekDay())
+                        ->and($date()->startOfYear()->getWeekDay())->toBe((new $class($year, 1, 1))->getWeekDay());
                 }
             }
         }

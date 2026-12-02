@@ -43,7 +43,7 @@ Every getter below is available in two extra shorthand forms — see [Shorthand 
 | ----------------------- | ------------------------------------------ | --------- |
 | `getDay()`              | Day of the month.                          | `12`      |
 | `getTwoDigitDay()`      | Two-digit day string.                      | `"12"`    |
-| `getWeekDay()`          | Day of week (1 = Sunday → 7 = Saturday).   | `1`       |
+| `getWeekDay()`, `getDayOfWeek()` | Day of week (1 = Sunday → 7 = Saturday).   | `1`       |
 
 ---
 

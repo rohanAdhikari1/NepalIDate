@@ -81,6 +81,14 @@ trait haveDateGetters
     }
 
     /**
+     * Same as {@see getWeekDay()}. Also makes the $dayOfWeek property readable.
+     */
+    public function getDayOfWeek(): int
+    {
+        return $this->dayOfWeek;
+    }
+
+    /**
      * Get the hour (0-23).
      */
     public function getHour(): int

@@ -184,6 +184,9 @@ trait useOverFlowBounds
      */
     public function handleOverflowDynamicCall(string $method, array $arguments): ?static
     {
+        if (! str_ends_with($method, 'Overflow')) {
+            return null;
+        }
         if (preg_match('/^(month|day|weekday|hour|minute|second)Overflow$/', $method, $matches)) {
             $type = $matches[1];
             $value = $arguments[0] ?? true;

@@ -111,8 +111,8 @@ class NepaliDate implements Arrayable, NepaliDateInterface
         if ($timezone instanceof DateTimeZone) {
             return $timezone;
         }
-
-        return new DateTimeZone($timezone);
+        static $zones = [];
+        return $zones[$timezone] ??= new DateTimeZone($timezone);
     }
 
     public function isValid(): bool
@@ -154,16 +154,10 @@ class NepaliDate implements Arrayable, NepaliDateInterface
 
     public static function fromAd(DateTime $datetime): static
     {
-        $adyear = (int) $datetime->format('Y');
-        $admonth = (int) $datetime->format('m');
-        $adday = (int) $datetime->format('d');
-        $hour = (int) $datetime->format('H');
-        $minute = (int) $datetime->format('i');
-        $second = (int) $datetime->format('s');
-        $timezone = $datetime->getTimezone()->getName();
-        [$year, $month, $day] = static::ADtoBS($adyear, $admonth, $adday);
+        [$adyear, $admonth, $adday, $hour, $minute, $second] = explode(' ', $datetime->format('Y n j G i s'));
+        [$year, $month, $day] = static::ADtoBS((int) $adyear, (int) $admonth, (int) $adday);
 
-        return new static($year, $month, $day, $hour, $minute, $second, $timezone);
+        return new static($year, $month, $day, (int) $hour, (int) $minute, (int) $second, $datetime->getTimezone());
     }
 
     public static function fromNotation(string $notation, string|DateTimeZone|null $timezone = null): static
@@ -180,7 +174,7 @@ class NepaliDate implements Arrayable, NepaliDateInterface
     public static function fromTimestamp(int $timestamp, string|DateTimeZone|null $timezone = null): static
     {
         try {
-            $adDate = new DateTime('@'.$timestamp);
+            $adDate = new DateTime('@' . $timestamp);
             $adDate->setTimezone(static::resolveTimeZone($timezone));
         } catch (\Exception $e) {
             throw new \InvalidArgumentException("Invalid timestamp: $timestamp");

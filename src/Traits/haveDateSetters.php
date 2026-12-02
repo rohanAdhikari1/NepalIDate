@@ -6,6 +6,7 @@ namespace RohanAdhikari\NepaliDate\Traits;
 
 use DateTimeZone;
 use RohanAdhikari\NepaliDate\Constants\Calendar;
+use RohanAdhikari\NepaliDate\Exceptions\NepaliDateOutOfBoundsException;
 use RohanAdhikari\NepaliDate\NepaliUnit;
 
 trait haveDateSetters
@@ -21,45 +22,56 @@ trait haveDateSetters
     {
         $unit = NepaliUnit::toName($unit);
         $instance = $this->castInstance();
+        $year = $instance->year;
+        $month = $instance->month;
+        $day = $instance->day;
+        try {
+            switch ($unit) {
+                case 'year':
+                    static::validateBSYear($value);
+                    $instance->year = $value;
+                    break;
 
-        switch ($unit) {
-            case 'year':
-                static::validateBSYear($value);
-                $instance->year = $value;
-                break;
+                case 'month':
+                    $instance->month = $this->normalizeOrThrow($value, 12, 'month', fn ($overflow) => $instance->_modifyUnit('year', $overflow));
+                    break;
 
-            case 'month':
-                $instance->month = $this->normalizeOrThrow($value, 12, 'month', fn ($overflow) => $instance->_modifyUnit('year', $overflow));
-                break;
+                case 'day':
+                    $daysInMonth = Calendar::getDaysInBSMonth($instance->year, $instance->month);
+                    $instance->day = $this->normalizeOrThrow($value, $daysInMonth, 'day', fn ($overflow) => $instance->_modifyUnit('month', $overflow));
+                    break;
 
-            case 'day':
-                $daysInMonth = Calendar::getDaysInBSMonth($instance->year, $instance->month);
-                $instance->day = $this->normalizeOrThrow($value, $daysInMonth, 'day', fn ($overflow) => $instance->_modifyUnit('month', $overflow));
-                break;
+                case 'hour':
+                    $instance->hour = $this->normalizeOrThrow($value, 23, 'hour', fn ($overflow) => $instance->_modifyUnit('day', $overflow), 0);
+                    break;
 
-            case 'hour':
-                $instance->hour = $this->normalizeOrThrow($value, 23, 'hour', fn ($overflow) => $instance->_modifyUnit('day', $overflow), 0);
-                break;
+                case 'minute':
+                    $instance->minute = $this->normalizeOrThrow($value, 59, 'minute', fn ($overflow) => $instance->_modifyUnit('hour', $overflow), 0);
+                    break;
 
-            case 'minute':
-                $instance->minute = $this->normalizeOrThrow($value, 59, 'minute', fn ($overflow) => $instance->_modifyUnit('hour', $overflow), 0);
-                break;
+                case 'second':
+                    $instance->second = $this->normalizeOrThrow($value, 59, 'second', fn ($overflow) => $instance->_modifyUnit('minute', $overflow), 0);
+                    break;
 
-            case 'second':
-                $instance->second = $this->normalizeOrThrow($value, 59, 'second', fn ($overflow) => $instance->_modifyUnit('minute', $overflow), 0);
-                break;
+                case 'timezone':
+                case 'timeZone':
+                case 'tZone':
+                case 'tZ':
+                    $instance->timezone = $this->resolveTimeZone($value);
+                    break;
 
-            case 'timezone':
-            case 'timeZone':
-            case 'tZone':
-            case 'tZ':
-                $instance->timezone = $this->resolveTimeZone($value);
-                break;
+                default:
+                    throw new \InvalidArgumentException("Unknown unit '$unit'.");
+            }
+            $instance->setDayOfWeek();
+        } catch (NepaliDateOutOfBoundsException $e) {
+            // The unit itself is only written once any carry has succeeded, so only the date needs undoing.
+            $instance->year = $year;
+            $instance->month = $month;
+            $instance->day = $day;
 
-            default:
-                throw new \InvalidArgumentException("Unknown unit '$unit'.");
+            throw $e;
         }
-        $instance->setDayOfWeek();
 
         return $instance;
     }
