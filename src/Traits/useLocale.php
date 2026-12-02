@@ -99,6 +99,21 @@ trait useLocale
 
     private ?string $locale = null;
 
+    /**
+     * Alternative codes accepted for a locale: 'ne' is the ISO 639-1 code for Nepali.
+     */
+    private static array $localeAliases = [
+        'ne' => 'np',
+    ];
+
+    /**
+     * Maps an alias such as 'ne' to the locale it stands for ('np').
+     */
+    public static function normalizeLocale(string $locale): string
+    {
+        return self::$localeAliases[$locale] ?? $locale;
+    }
+
     private static array $numberConverters = [
         'en' => null,
         'np' => [NepaliNumbers::class, 'convertToNepali'],
@@ -111,6 +126,7 @@ trait useLocale
 
     public static function defaultLocale(string $locale): void
     {
+        $locale = self::normalizeLocale($locale);
         if (! self::localeExists($locale)) {
             throw new InvalidNepaliDateLocale("Locale '{$locale}' does not exist.");
         }
@@ -124,6 +140,7 @@ trait useLocale
 
     public function setLocale(string $locale): static
     {
+        $locale = self::normalizeLocale($locale);
         if (! self::localeExists($locale)) {
             throw new InvalidNepaliDateLocale("Locale '{$locale}' does not exist.");
         }
@@ -134,7 +151,7 @@ trait useLocale
 
     public static function localeExists(string $locale): bool
     {
-        return isset(self::$defaultLocales[$locale]);
+        return isset(self::$defaultLocales[self::normalizeLocale($locale)]);
     }
 
     public static function getAvailableLocales(): array
@@ -144,6 +161,7 @@ trait useLocale
 
     public static function getLocaleDataFor(string $locale): array
     {
+        $locale = self::normalizeLocale($locale);
         if (! self::localeExists($locale)) {
             throw new InvalidNepaliDateLocale("Locale '{$locale}' does not exist.");
         }
@@ -213,7 +231,7 @@ trait useLocale
 
     public static function getNumberConverter(string $locale): ?callable
     {
-        return self::$numberConverters[$locale] ?? null;
+        return self::$numberConverters[self::normalizeLocale($locale)] ?? null;
     }
 
     public function convertNumberToLocale(int|string $number, ?string $locale = null): string
@@ -234,6 +252,7 @@ trait useLocale
 
     public static function customizeLocale(string $locale, array $data): void
     {
+        $locale = self::normalizeLocale($locale);
         if (! self::localeExists($locale)) {
             throw new InvalidNepaliDateLocale("Locale '{$locale}' does not exist. Cannot customize.");
         }

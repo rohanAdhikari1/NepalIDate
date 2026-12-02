@@ -203,6 +203,7 @@ class NepaliNumbers
 
     public static function getNepaliCurrency(int|string $amount, bool|string $symbol = true, bool $only = false, bool $format = true, string $locale = 'np'): string
     {
+        $locale = NepaliDate::normalizeLocale($locale);
         $formattedAmount = (string) $amount;
         $currencySymbol = false;
         if ($symbol) {
@@ -227,6 +228,7 @@ class NepaliNumbers
 
     public static function getNepaliWord(int|string $amount, bool $currency = true, string $locale = 'np', bool $only = false): string
     {
+        $locale = NepaliDate::normalizeLocale($locale);
         $integer = $amount = (string) $amount;
         $decimal = '';
         if (strpos((string) $amount, '.') !== false) {
@@ -260,7 +262,7 @@ class NepaliNumbers
 
     public static function converter(string $locale = 'en'): callable
     {
-        if ($locale === 'np') {
+        if (NepaliDate::normalizeLocale($locale) === 'np') {
             return function (int|string $num) {
                 return self::convertNepali((string) $num);
             };

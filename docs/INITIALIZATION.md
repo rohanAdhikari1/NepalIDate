@@ -41,6 +41,29 @@ $nepaliDate = NepaliDate::fromAd($date);
 echo $nepaliDate->format(NepaliDate::FORMAT_DATE_YMD); // 2082-06-30
 ```
 
+`fromAd()` accepts any `DateTimeInterface`, including `DateTimeImmutable` and Carbon.
+
+---
+
+## From Anything: `make()` and `tryMake()`
+
+When a value may be a `NepaliDate`, an AD date, a timestamp or a string, `make()` picks the right constructor:
+
+```php
+NepaliDate::make();                          // now
+NepaliDate::make($nepaliDate);               // the same instance
+NepaliDate::make(now());                     // from AD (Carbon, DateTime, DateTimeImmutable)
+NepaliDate::make(1752724800);                // from a Unix timestamp
+NepaliDate::make('2082-04-01');              // parsed
+NepaliDate::make('01/04/2082', 'd/m/Y');     // read with a format, falling back to parse()
+```
+
+`make()` throws when a string can't be read. `tryMake()` returns `null` instead:
+
+```php
+NepaliDate::tryMake($request->input('date')) ?? NepaliDate::now();
+```
+
 ---
 
 ## Using DateTime Notation
