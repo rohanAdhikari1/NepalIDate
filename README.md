@@ -1,9 +1,16 @@
 # NepaliDate — Nepali Date (Bikram Sambat / BS) for PHP & Laravel
 
+<!-- docs:hide -->
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/rohanadhikari/nepali-date.svg?style=flat-square)](https://packagist.org/packages/rohanadhikari/nepali-date)
 [![Total Downloads](https://img.shields.io/packagist/dt/rohanadhikari/nepali-date.svg?style=flat-square)](https://packagist.org/packages/rohanadhikari/nepali-date)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](./LICENSE.md)
 [![PHP Version](https://img.shields.io/badge/php-%5E8.1-777bb4.svg?style=flat-square)](https://www.php.net/)
+<!-- docs:hide -->
+<!-- docs:hide -->
+> 📖 **[Read the documentation](https://docs.rohan.info.np/nepali-date)**
+
+> 🚀 **[Try it live](https://demo.rohan.info.np/nepali-date)** — convert AD ⇄ BS, format, and explore fiscal years and calendars in your browser, no install needed.
+<!-- /docs:hide -->
 
 **NepaliDate** is a dependency-free PHP library for working with the **Nepali calendar (Bikram Sambat / BS)** — the calendar of Nepal. It converts between **AD (Gregorian) and BS**, formats, parses, compares, and manipulates Nepali dates with a fluent, [Carbon](https://carbon.nesbot.com/)-inspired API, and ships first-class **Laravel** support (Eloquent casts, validation rules, and Blade directives).
 
