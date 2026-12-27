@@ -1,0 +1,48 @@
+{
+    "home": "index.md",
+    "nav": [
+        "installation.md",
+        {
+            "group": "Basics",
+            "pages": [
+                { "page": "../docs/INITIALIZATION.md", "label": "Creating dates" },
+                "../docs/FORMATTING.md",
+                "../docs/PARSING.md",
+                "../docs/GETTERS.md",
+                "../docs/SETTERS.md"
+            ]
+        },
+        {
+            "group": "Working with dates",
+            "pages": [
+                { "page": "../docs/ARITHMETIC.md", "label": "Arithmetic & shifting" },
+                "../docs/BOUNDARIES.md",
+                "../docs/COMPARISON.md",
+                { "page": "../docs/FISCAL_YEAR.md", "label": "Fiscal year" }
+            ]
+        },
+        {
+            "group": "Laravel",
+            "pages": [
+                { "page": "../docs/LARAVEL.md", "label": "Laravel integration", "slug": "laravel" }
+            ]
+        },
+        {
+            "group": "Customization",
+            "pages": [
+                { "page": "../docs/LOCALECUSTOMIZE.md", "label": "Locales", "slug": "locales" },
+                { "page": "../docs/MACRO.md", "slug": "macros" }
+            ]
+        },
+        {
+            "group": "Reference",
+            "pages": [
+                "../docs/CONSTANTS.md",
+                { "page": "../docs/NEPALINUMBERS.md", "label": "Nepali numbers", "slug": "nepali-numbers" },
+                { "page": "../docs/CALENDER.md", "slug": "calendar" },
+                "../docs/EXCEPTIONS.md",
+                "../docs/PERFORMANCE.md"
+            ]
+        }
+    ]
+}

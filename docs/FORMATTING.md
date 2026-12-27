@@ -80,6 +80,6 @@ $date->setLocale('ne');            // getLocale() returns 'np'
 NepaliDate::defaultLocale('ne');
 ```
 
-See the [Getters](./GETTERS.md#locale-based) doc for the full list of locale-aware accessor methods, and [Nepali Numbers](./NEPALINUMBERS.md) for standalone digit/currency conversion.
+See the [Getters](./GETTERS.md#-locale-based) doc for the full list of locale-aware accessor methods, and [Nepali Numbers](./NEPALINUMBERS.md) for standalone digit/currency conversion.
 
 **Next:** [Parsing →](./PARSING.md)

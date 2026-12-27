@@ -1,4 +1,4 @@
-## Macro
+# Macros
 
 **Example:**
 

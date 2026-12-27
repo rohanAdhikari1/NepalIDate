@@ -1,4 +1,4 @@
-## Customizing Locale Data
+# Customizing Locale Data
 
 You can customize locale `Months`, `ShortMonths`, `WeekDays`, and `ShortWeekDays` for `NepaliDate`.
 Available locales are `en` and `np`.

@@ -4,10 +4,17 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/rohanadhikari/nepali-date.svg?style=flat-square)](https://packagist.org/packages/rohanadhikari/nepali-date)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](./LICENSE.md)
 [![PHP Version](https://img.shields.io/badge/php-%5E8.1-777bb4.svg?style=flat-square)](https://www.php.net/)
+<!-- docs:hide -->[![Documentation](https://img.shields.io/badge/docs-docs.rohan.info.np-dc143b.svg?style=flat-square)](https://docs.rohan.info.np/nepali-date)<!-- /docs:hide -->
+[![Live demo](https://img.shields.io/badge/demo-try%20it%20live-8b5cf6.svg?style=flat-square)](https://demo.rohan.info.np/nepali-date)
 
 **NepaliDate** is a dependency-free PHP library for working with the **Nepali calendar (Bikram Sambat / BS)** — the calendar of Nepal. It converts between **AD (Gregorian) and BS**, formats, parses, compares, and manipulates Nepali dates with a fluent, [Carbon](https://carbon.nesbot.com/)-inspired API, and ships first-class **Laravel** support (Eloquent casts, validation rules, and Blade directives).
 
 Whether you're building a Nepali government portal, a Nepal-based e-commerce app, a school/attendance system, or just need accurate **AD ⇄ BS date conversion** in PHP, NepaliDate gives you a complete, tested toolkit instead of hand-rolled conversion math.
+
+<!-- docs:hide -->
+> 📖 **[Read the documentation](https://docs.rohan.info.np/nepali-date)** — every guide below as a searchable website.
+<!-- /docs:hide -->
+> 🚀 **[Try it live](https://demo.rohan.info.np/nepali-date)** — convert AD ⇄ BS, format, and explore fiscal years and calendars in your browser, no install needed.
 
 ---
 
@@ -87,6 +94,10 @@ Make sure the path to `vendor/autoload.php` is correct relative to your script �
 ## 📖 Documentation
 
 The core README covers the essentials; everything else lives in [`docs/`](./docs), organized by topic (Carbon-style) so you only read what you need:
+
+<!-- docs:hide -->
+> 🌐 The same guides are on **[docs.rohan.info.np/nepali-date](https://docs.rohan.info.np/nepali-date)**, with search and a sidebar.
+<!-- /docs:hide -->
 
 | Guide                                             | Covers                                                                        |
 | ------------------------------------------------- | ----------------------------------------------------------------------------- |
